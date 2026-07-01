@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Metrics from '../components/Metrics.astro';
+import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import Skills from '../components/Skills.astro';
+import Achievements from '../components/Achievements.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+---
+
+<BaseLayout>
+  <Nav />
+  <main>
+    <Hero />
+    <Metrics />
+    <About />
+    <Experience />
+    <Projects />
+    <Skills />
+    <Achievements />
+    <Contact />
+  </main>
+  <Footer />
+  <CommandPalette />
+
+  <script>
+    import { initReveal } from '../lib/reveal';
+    import { initCursor } from '../lib/cursor';
+    import { initMagnetic } from '../lib/magnetic';
+    import { initCountUp } from '../lib/countUp';
+    import { initCommandPalette } from '../lib/commandPalette';
+    import { initNodeGraph } from '../lib/nodeGraph';
+    import { initLenis } from '../lib/lenis';
+
+    initReveal();
+    initCursor();
+    initMagnetic();
+    initCountUp();
+    initCommandPalette();
+    const canvas = document.getElementById('node-graph');
+    if (canvas instanceof HTMLCanvasElement) initNodeGraph(canvas);
+    initLenis();
+  </script>
+</BaseLayout>

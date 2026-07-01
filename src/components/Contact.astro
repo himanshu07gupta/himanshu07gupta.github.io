@@ -1,0 +1,67 @@
+---
+import Section from './Section.astro';
+import { resume } from '../data/resume';
+---
+
+<Section id="contact" index="06" title="Contact">
+  <div class="reveal max-w-2xl">
+    <h3 class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl" style="font-family: var(--font-display)">
+      Let's work together.
+    </h3>
+    <p class="mt-5 text-lg leading-relaxed" style="color: var(--color-muted)">
+      I'm open to roles, collaborations, and interesting problems. Drop me a line —
+      I usually reply within a day.
+    </p>
+
+    <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <a
+        href={`mailto:${resume.email}`}
+        data-cursor="Send"
+        class="btn-primary inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
+      >
+        Send me an email
+        <span aria-hidden="true">→</span>
+      </a>
+      <button
+        id="copy-email"
+        data-email={resume.email}
+        data-cursor="Copy"
+        class="inline-flex items-center justify-center gap-2 rounded-full border px-7 py-3.5 text-sm font-medium transition-opacity hover:opacity-70"
+        style="border-color: var(--color-border-strong); color: var(--color-text)"
+      >
+        <span class="copy-label">{resume.email}</span>
+      </button>
+    </div>
+
+    <div class="mt-14 border-t pt-8" style="border-color: var(--color-border)">
+      <p class="label mb-4">Find me elsewhere</p>
+      <div class="flex flex-wrap gap-x-8 gap-y-3">
+        {resume.socials.map((s) => (
+          <a href={s.url} target="_blank" rel="noopener" data-cursor="Open" class="link-underline text-sm" style="color: var(--color-muted)">
+            {s.label} ↗
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</Section>
+
+<script>
+  const btn = document.getElementById('copy-email');
+  btn?.addEventListener('click', async () => {
+    const email = btn.getAttribute('data-email') ?? '';
+    const label = btn.querySelector('.copy-label');
+    try {
+      await navigator.clipboard.writeText(email);
+      if (label) {
+        const prev = label.textContent;
+        label.textContent = 'Copied ✓';
+        window.setTimeout(() => {
+          label.textContent = prev;
+        }, 1600);
+      }
+    } catch {
+      /* clipboard unavailable — silently ignore */
+    }
+  });
+</script>

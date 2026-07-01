@@ -1,0 +1,36 @@
+---
+import { resume } from '../data/resume';
+const base = import.meta.env.BASE_URL;
+---
+
+<section id="home" class="relative mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-6 pt-24 pb-20">
+  <canvas id="node-graph" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+
+  <div class="relative">
+    <p class="label reveal mb-6">{resume.tagline} · {resume.location}</p>
+
+    <h1 class="kinetic text-6xl font-semibold leading-[0.92] tracking-tight sm:text-8xl md:text-[8.5rem]" style="font-family: var(--font-display)">
+      {resume.name}
+    </h1>
+
+    <p class="reveal mt-8 max-w-xl text-lg leading-relaxed" style="color: var(--color-muted)">
+      {resume.pitch}
+    </p>
+
+    <div class="reveal mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm">
+      <a href="#contact" data-magnetic="0.4" data-cursor="Say hi" class="btn-primary inline-block rounded-full px-6 py-3 font-medium">
+        Get in touch
+      </a>
+      <a href={`${base}resume.pdf`} target="_blank" rel="noopener" data-cursor="Open" class="link-underline font-medium">Résumé ↗</a>
+      <button data-cmdk-open data-cursor="Browse" class="link-underline font-medium" style="color: var(--color-muted)">Press ⌘K</button>
+      {resume.socials.map((s) => (
+        <a href={s.url} target="_blank" rel="noopener" data-cursor="↗" class="link-underline" style="color: var(--color-muted)">{s.label}</a>
+      ))}
+    </div>
+  </div>
+
+  <div class="reveal absolute bottom-10 left-6 hidden items-center gap-3 md:flex">
+    <span class="label">Scroll</span>
+    <span class="h-px w-14" style="background-color: var(--color-border-strong)"></span>
+  </div>
+</section>

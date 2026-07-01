@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://himanshu07gupta.github.io/sitemap-index.xml

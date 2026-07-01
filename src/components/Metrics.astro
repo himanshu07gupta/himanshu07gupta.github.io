@@ -1,0 +1,18 @@
+---
+import { resume } from '../data/resume';
+---
+
+<section class="border-t" style="border-color: var(--color-border)">
+  <div class="mx-auto max-w-6xl px-6 py-16 md:py-20">
+    <ul class="grid grid-cols-2 gap-px overflow-hidden rounded-xl border md:grid-cols-4" style="border-color: var(--color-border); background-color: var(--color-border)">
+      {resume.metrics.map((m) => (
+        <li class="reveal p-6 md:p-8" style="background-color: var(--color-bg)">
+          <p class="text-4xl font-semibold tracking-tight md:text-5xl" style="font-family: var(--font-display)">
+            <span class="text-gradient" data-count={m.value} data-suffix={m.suffix} data-decimals={m.decimals}>0{m.suffix}</span>
+          </p>
+          <p class="mt-3 text-sm leading-snug" style="color: var(--color-muted)">{m.label}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

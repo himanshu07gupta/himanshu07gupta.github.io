@@ -1,0 +1,34 @@
+---
+import Section from './Section.astro';
+import { resume } from '../data/resume';
+---
+
+<Section id="projects" index="03" title="Projects">
+  <div>
+    {resume.projects.map((p) => {
+      const hasLink = p.url && p.url !== '#';
+      const Tag = hasLink ? 'a' : 'div';
+      return (
+        <Tag
+          href={hasLink ? p.url : undefined}
+          target={hasLink ? '_blank' : undefined}
+          rel={hasLink ? 'noopener' : undefined}
+          class="reveal group block border-t py-8"
+          style="border-color: var(--color-border)"
+        >
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="text-2xl font-semibold tracking-tight transition-transform duration-300 group-hover:translate-x-2 md:text-3xl" style="font-family: var(--font-display)">
+              {p.title}{hasLink && <span class="inline-block opacity-0 transition-opacity duration-300 group-hover:opacity-100"> ↗</span>}
+            </h3>
+            <span class="label whitespace-nowrap">{p.period}</span>
+          </div>
+          <p class="mt-3 label">{p.stack}</p>
+          <ul class="mt-4 space-y-2 text-[0.95rem] leading-relaxed" style="color: var(--color-muted)">
+            {p.bullets.map((b) => <li>{b}</li>)}
+          </ul>
+        </Tag>
+      );
+    })}
+    <div class="border-t" style="border-color: var(--color-border)"></div>
+  </div>
+</Section>

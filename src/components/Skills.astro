@@ -1,0 +1,29 @@
+---
+import Section from './Section.astro';
+import { resume } from '../data/resume';
+---
+
+<Section id="skills" index="04" title="Skills">
+  <div>
+    {resume.skillGroups.map((g) => (
+      <div class="reveal grid gap-3 border-t py-6 sm:grid-cols-4" style="border-color: var(--color-border)">
+        <h3 class="label pt-0.5">{g.title}</h3>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 sm:col-span-3">
+          {g.items.map((item) => (
+            <li class="text-[0.95rem]" style="color: var(--color-text)">{item}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <div class="border-t" style="border-color: var(--color-border)"></div>
+  </div>
+
+  <div class="reveal mt-10 grid gap-px overflow-hidden rounded-xl border sm:grid-cols-2" style="border-color: var(--color-border); background-color: var(--color-border)">
+    {resume.codingProfiles.map((c) => (
+      <div class="p-5" style="background-color: var(--color-bg)">
+        <p class="label">{c.label}</p>
+        <p class="mt-2 text-sm" style="color: var(--color-text)">{c.value}</p>
+      </div>
+    ))}
+  </div>
+</Section>

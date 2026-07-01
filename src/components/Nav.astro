@@ -1,0 +1,90 @@
+---
+const links = [
+  { href: '#about', label: 'About' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#achievements', label: 'Achievements' },
+  { href: '#contact', label: 'Contact' },
+];
+const base = import.meta.env.BASE_URL;
+---
+
+<header
+  class="fixed top-0 z-50 w-full border-b backdrop-blur-md"
+  style="background-color: color-mix(in srgb, var(--color-bg) 75%, transparent); border-color: var(--color-border)"
+>
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+    <a href="#home" data-cursor="Top" class="text-base font-semibold tracking-tight" style="font-family: var(--font-display)">
+      Himanshu Gupta
+    </a>
+
+    <ul class="hidden items-center gap-8 lg:flex">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} data-navlink class="link-underline text-sm transition-colors" style="color: var(--color-muted)">
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <button data-cmdk-open aria-label="Open command palette" class="hidden items-center gap-1.5 rounded-full border px-3 py-1.5 transition-opacity hover:opacity-70 sm:inline-flex" style="border-color: var(--color-border-strong); color: var(--color-muted)">
+        <span class="label" style="font-size: 0.62rem">⌘K</span>
+      </button>
+
+      <button id="theme-toggle" aria-label="Toggle theme" class="rounded-full p-2 transition-opacity hover:opacity-70" style="color: var(--color-text)">
+        <svg class="dark-icon h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="light-icon hidden h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+      </button>
+
+      <button id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="rounded-full p-2 transition-opacity hover:opacity-70 lg:hidden" style="color: var(--color-text)">
+        <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <ul id="mobile-menu" class="hidden flex-col border-t lg:hidden" style="border-color: var(--color-border)">
+    {links.map((l) => (
+      <li class="border-b" style="border-color: var(--color-border)">
+        <a href={l.href} data-mobilelink class="block px-6 py-4 text-sm" style="color: var(--color-muted)">
+          {l.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</header>
+
+<script>
+  const toggle = document.getElementById('theme-toggle');
+  const syncIcons = (isLight: boolean) => {
+    document.querySelector('.dark-icon')?.classList.toggle('hidden', isLight);
+    document.querySelector('.light-icon')?.classList.toggle('hidden', !isLight);
+  };
+  toggle?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const isLight = root.classList.toggle('light');
+    root.classList.toggle('dark', !isLight);
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    syncIcons(isLight);
+  });
+  syncIcons(document.documentElement.classList.contains('light'));
+
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const setMenu = (open: boolean) => {
+    mobileMenu?.classList.toggle('hidden', !open);
+    menuToggle?.setAttribute('aria-expanded', String(open));
+    menuToggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  menuToggle?.addEventListener('click', () => setMenu(mobileMenu?.classList.contains('hidden') ?? false));
+  document.querySelectorAll('[data-mobilelink]').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+</script>

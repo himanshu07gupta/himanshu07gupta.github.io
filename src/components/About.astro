@@ -1,0 +1,18 @@
+---
+import Section from './Section.astro';
+import { resume } from '../data/resume';
+---
+
+<Section id="about" index="01" title="About">
+  <div class="reveal space-y-6 text-lg leading-relaxed" style="color: var(--color-muted)">
+    {resume.about.map((p) => <p>{p}</p>)}
+  </div>
+  <dl class="reveal mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-xl border sm:grid-cols-2" style="border-color: var(--color-border); background-color: var(--color-border)">
+    {resume.quickFacts.map((f) => (
+      <div class="p-5" style="background-color: var(--color-bg)">
+        <dt class="label">{f.label}</dt>
+        <dd class="mt-2 font-medium" style="color: var(--color-text)">{f.value}</dd>
+      </div>
+    ))}
+  </dl>
+</Section>

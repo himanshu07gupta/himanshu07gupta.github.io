@@ -1,0 +1,36 @@
+---
+import { resume } from '../data/resume';
+const base = import.meta.env.BASE_URL;
+const items = [
+  { label: 'About', type: 'Section', action: '#about', external: false },
+  { label: 'Experience', type: 'Section', action: '#experience', external: false },
+  { label: 'Projects', type: 'Section', action: '#projects', external: false },
+  { label: 'Skills', type: 'Section', action: '#skills', external: false },
+  { label: 'Achievements', type: 'Section', action: '#achievements', external: false },
+  { label: 'Contact', type: 'Section', action: '#contact', external: false },
+  { label: 'Download résumé', type: 'Action', action: `${base}resume.pdf`, external: true },
+  { label: `Email — ${resume.email}`, type: 'Action', action: `mailto:${resume.email}`, external: false },
+  ...resume.socials.map((s) => ({ label: s.label, type: 'Link', action: s.url, external: true })),
+  { label: 'Toggle theme', type: 'Action', action: 'toggle-theme', external: false },
+];
+---
+
+<div id="cmdk" class="cmdk hidden" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="cmdk-backdrop" data-cmdk-close></div>
+  <div class="cmdk-panel">
+    <input id="cmdk-input" class="cmdk-input" type="text" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" />
+    <ul id="cmdk-list" class="cmdk-list" role="listbox">
+      {items.map((it) => (
+        <li class="cmdk-item" role="option" data-action={it.action} data-external={String(it.external)}>
+          <span class="cmdk-item-label">{it.label}</span>
+          <span class="label cmdk-item-type">{it.type}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="cmdk-footer">
+      <span class="label">↑↓ navigate</span>
+      <span class="label">↵ select</span>
+      <span class="label">esc close</span>
+    </div>
+  </div>
+</div>
